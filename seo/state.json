@@ -14,7 +14,20 @@
       "review_28d": "2026-11-18",
       "review_56d": "2026-12-16",
       "baseline_source": "page_totals",
-      "baseline_reconciled": "2026-10-21"
+      "baseline_reconciled": "2026-10-21",
+      "reviews": {
+        "28": {
+          "at": "2026-12-01",
+          "current_completed_28d": {
+            "clicks": 4,
+            "impressions": 603,
+            "ctr": 0.006633499170812604,
+            "position": 8.547263681592039
+          },
+          "decision": "keep",
+          "business_outcomes": "Unknown; search clicks are not leads or sales"
+        }
+      }
     },
     "why-invest-in-sacred-valley-real-estate": {
       "released": "2026-11-14",
