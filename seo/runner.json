@@ -154,6 +154,12 @@
       },
       "run_id": "43588634376",
       "state": "complete"
+    },
+    "perfecto:2026-12": {
+      "claimed_at": "2026-12-01T12:37:45.130472+00:00",
+      "policy_sha256": "1a00a1d9a5ed0c990e98ef560d77315078c630d8945a5fb203410fe9bed7ef40",
+      "run_id": "46647989084",
+      "state": "claimed"
     }
   },
   "version": 1
