@@ -157,9 +157,123 @@
     },
     "perfecto:2026-12": {
       "claimed_at": "2026-12-01T12:37:45.130472+00:00",
+      "completed_at": "2026-12-01T12:38:12.033569+00:00",
+      "completion_run_id": "46647989084",
+      "outcome": "No change needed",
       "policy_sha256": "1a00a1d9a5ed0c990e98ef560d77315078c630d8945a5fb203410fe9bed7ef40",
+      "receipt": {
+        "at": "2026-12-01T12:37:47.888441+00:00",
+        "audit_issue_count": 0,
+        "authority": "Public research completed",
+        "candidate": null,
+        "client": "perfecto",
+        "coverage": {
+          "authority_watch": "reviewed",
+          "existing_articles": "reviewed",
+          "google_analytics": "unavailable",
+          "internal_links": "reviewed",
+          "keyword_research": "reviewed",
+          "lead_ledger": "unavailable",
+          "service_metadata": "reviewed",
+          "technical_audit": "reviewed"
+        },
+        "coverage_state": "partial",
+        "cycle_id": "perfecto:2026-12",
+        "cycle_state": "complete",
+        "new_article_decision": "No uncovered qualifying demand",
+        "page_count": 29,
+        "policy_sha256": "1a00a1d9a5ed0c990e98ef560d77315078c630d8945a5fb203410fe9bed7ef40",
+        "query_count": 57,
+        "reporting": {
+          "coverage": {
+            "google_analytics": "Unavailable",
+            "lead_ledger": "Incomplete",
+            "search_console": "Complete"
+          },
+          "google_analytics": {
+            "coverage_state": "Unavailable",
+            "reason_codes": [
+              "SOURCE_READ_OR_SCHEMA_UNAVAILABLE"
+            ],
+            "sessions": null
+          },
+          "lead_ledger": {
+            "coverage_state": "Incomplete",
+            "duplicate_records": 0,
+            "excluded_test_spam_records": 3,
+            "inquiry_count": null,
+            "observed_non_test_count": 1,
+            "reason_codes": [
+              "PERIOD_BEFORE_VERIFIED_LEDGER_COVERAGE"
+            ],
+            "returned_records": 20,
+            "source_state": "Live",
+            "timezone": "America/Los_Angeles",
+            "window_end": "2026-11-28",
+            "window_start": "2026-11-01"
+          },
+          "observed_at": "2026-12-01T12:37:48.440298+00:00",
+          "previous": {
+            "google_analytics": {
+              "coverage_state": "Unavailable",
+              "reason_codes": [
+                "SOURCE_READ_OR_SCHEMA_UNAVAILABLE"
+              ],
+              "sessions": null
+            },
+            "lead_ledger": {
+              "coverage_state": "Incomplete",
+              "duplicate_records": 0,
+              "excluded_test_spam_records": 14,
+              "inquiry_count": null,
+              "observed_non_test_count": 0,
+              "reason_codes": [
+                "PERIOD_BEFORE_VERIFIED_LEDGER_COVERAGE"
+              ],
+              "returned_records": 20,
+              "source_state": "Live",
+              "timezone": "America/Los_Angeles",
+              "window_end": "2026-10-31",
+              "window_start": "2026-10-04"
+            },
+            "search_console": {
+              "average_position": 11.553571428571429,
+              "basis": "Property totals; hidden query rows are not summed",
+              "clicks": 37,
+              "coverage_state": "Complete",
+              "ctr": 0.027529761904761904,
+              "impressions": 1344,
+              "reason_codes": []
+            }
+          },
+          "sales_count": null,
+          "sales_state": "Unknown; no closed-sale source verified",
+          "search_console": {
+            "average_position": 13.921513665031535,
+            "basis": "Property totals; hidden query rows are not summed",
+            "clicks": 63,
+            "coverage_state": "Complete",
+            "ctr": 0.04414856341976174,
+            "impressions": 1427,
+            "reason_codes": []
+          },
+          "version": 1,
+          "window": {
+            "end": "2026-11-28",
+            "previous_end": "2026-10-31",
+            "previous_start": "2026-10-04",
+            "start": "2026-11-01"
+          }
+        },
+        "research": "Verified current sources",
+        "run_id": "46647989084",
+        "source": "Live",
+        "state": "No change needed",
+        "window_end": "2026-11-28",
+        "window_start": "2026-11-01"
+      },
       "run_id": "46647989084",
-      "state": "claimed"
+      "state": "complete"
     }
   },
   "version": 1
