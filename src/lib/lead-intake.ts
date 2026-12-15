@@ -48,6 +48,7 @@ export async function submitLeadIntake({ formData, formName, propertyTitle, prop
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       event_id: eventId,
+      email_delivery: "resend-v1",
       occurred_at: new Date().toISOString(),
       source: "perfecto website — property inquiry",
       first_name: firstName,
@@ -73,17 +74,6 @@ export async function submitLeadIntake({ formData, formName, propertyTitle, prop
   if (result.status === "rejected") throw new LeadValidationError(validationMessage(result.errors));
   if (!result.ok || !["accepted", "duplicate"].includes(result.status || "")) {
     throw new Error("Lead intake returned an unexpected response.");
-  }
-  // The accepted intake is the lead receipt. Secondary email delivery and
-  // thank-you navigation must not decide whether that lead is measured.
-  if (result.status === "accepted" && formValue(formData, "access_key")) {
-    // Retain the existing email notification without making an already saved
-    // lead depend on a second provider. A duplicate receipt never emails again.
-    try {
-      void fetch("https://api.web3forms.com/submit", {
-        method: "POST", body: formData, keepalive: true,
-      }).catch(() => {});
-    } catch { /* The native intake has already committed this lead. */ }
   }
   if (result.status === "accepted" && window.gtag) {
     const markedTest = /\bTRC PERFECTO (?:(?:LIVE|AUTO|MEASUREMENT|GA4) )?TEST\b|\bTRC TEST ONLY\b/i
