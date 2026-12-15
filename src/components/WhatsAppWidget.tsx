@@ -53,11 +53,12 @@ export default function WhatsAppWidget() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3">
+    <div className="pointer-events-none fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3">
       {/* Chat Panel */}
       <div
+        inert={!open}
         className={`w-[calc(100vw-2rem)] max-w-xs sm:max-w-sm origin-bottom-right transition-all duration-300 ${
-          open ? "opacity-100 scale-100 translate-y-0" : "pointer-events-none opacity-0 scale-95 translate-y-2"
+          open ? "pointer-events-auto opacity-100 scale-100 translate-y-0" : "pointer-events-none opacity-0 scale-95 translate-y-2"
         }`}
       >
         <div className="overflow-hidden rounded-2xl bg-white border border-gray-100 shadow-2xl">
@@ -132,7 +133,7 @@ export default function WhatsAppWidget() {
         onClick={() => { setOpen(!open); if (!open) track("whatsapp_widget_opened"); }}
         aria-label={open ? "Close WhatsApp chat" : "Chat with us on WhatsApp"}
         aria-expanded={open}
-        className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:scale-105 active:scale-95 transition-transform"
+        className="pointer-events-auto relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:scale-105 active:scale-95 transition-transform"
       >
         <span className={`absolute inset-0 flex items-center justify-center transition-all duration-200 ${open ? "opacity-0 rotate-90" : "opacity-100 rotate-0"}`}>
           <WhatsAppIcon className="w-7 h-7" />
