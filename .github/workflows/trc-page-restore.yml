@@ -6,6 +6,7 @@ on:
       incident: {required: true, type: string}
       base: {required: true, type: string}
       head: {required: true, type: string}
+      page: {required: true, type: string}
       kind: {required: true, type: string}
 permissions: {}
 concurrency:
@@ -27,11 +28,14 @@ jobs:
           INCIDENT: ${{ inputs.incident }}
           BASE: ${{ inputs.base }}
           HEAD_SHA: ${{ inputs.head }}
+          PAGE: ${{ inputs.page }}
           KIND: ${{ inputs.kind }}
         run: |
           node --input-type=module <<'JS'
           import fs from 'node:fs'
-          const p={"id":"perfecto","url":"https://www.perfectohomesrealestate.com/communities/peru","repo":"jamil-theready/perfecto-homes-website","base":"d219b93024cc8ea36851c8381dfe7370f19db44b","blob":"44686a8333fb0ae3806c3bd8abd862eeabdfcc3f","path":"src/app/communities/peru/page.tsx","project":"perfecto-homes-website","direct":false,"hold":null,"actions":["noindex"],"expires":"2027-03-23T00:00:00Z"}
+          const pages=[{"url":"https://www.perfectohomesrealestate.com/blog","actions":["noindex"],"path":"src/app/blog/page.tsx","blob":"53c806daf5ca653f5a86311ef021b96aa56bcd55"},{"url":"https://www.perfectohomesrealestate.com/communities","actions":["noindex"],"path":"src/app/communities/page.tsx","blob":"ddc7e82be956a9442212df411035baf7d707ff68"},{"url":"https://www.perfectohomesrealestate.com/communities/peru","actions":["noindex"],"path":"src/app/communities/peru/page.tsx","blob":"44686a8333fb0ae3806c3bd8abd862eeabdfcc3f"},{"url":"https://www.perfectohomesrealestate.com/peru","actions":["noindex"],"path":"src/app/peru/page.tsx","blob":"c0b794bea5f80f36abbf712fd77cba933b2a5382"},{"url":"https://www.perfectohomesrealestate.com/blog/hospitality-investment-opportunities-cusco-peru","actions":["noindex"],"path":"content/blog/hospitality-investment-opportunities-cusco-peru.md","blob":"b773f3207dbc948f424ca0c17fb480aa6a15757a"},{"url":"https://www.perfectohomesrealestate.com/blog/how-chinchero-airport-will-change-sacred-valley-property-values","actions":["noindex"],"path":"content/blog/how-chinchero-airport-will-change-sacred-valley-property-values.md","blob":"e9c30e10106176f506f36f9a84278caae8b8ea5c"},{"url":"https://www.perfectohomesrealestate.com/blog/how-to-buy-property-in-peru-as-a-foreigner","actions":["noindex"],"path":"content/blog/how-to-buy-property-in-peru-as-a-foreigner.md","blob":"3621db1a8f3c89de29523a3bdabe5b85bae6be04"},{"url":"https://www.perfectohomesrealestate.com/blog/why-invest-in-sacred-valley-real-estate","actions":["noindex"],"path":"content/blog/why-invest-in-sacred-valley-real-estate.md","blob":"d8415abdcacaf92fa73134e1b2e7f2d62384d85c"},{"url":"https://www.perfectohomesrealestate.com/communities/aguas-calientes","actions":["noindex"],"path":"content/communities/aguas-calientes.md","blob":"e36456c4245a4224f802b26f95b368bf36d310b2"},{"url":"https://www.perfectohomesrealestate.com/communities/calca","actions":["noindex"],"path":"content/communities/calca.md","blob":"e480bb88af74f30bfa2cce6667d3ff4f4f573843"},{"url":"https://www.perfectohomesrealestate.com/communities/centro-historico","actions":["noindex"],"path":"content/communities/centro-historico.md","blob":"d3c12e0836eb7e922bd3acb553f629bc2b017200"},{"url":"https://www.perfectohomesrealestate.com/communities/chinchero","actions":["noindex"],"path":"content/communities/chinchero.md","blob":"026cc5fda23332af6b589292be52dc617708420a"},{"url":"https://www.perfectohomesrealestate.com/communities/cusco","actions":["noindex"],"path":"content/communities/cusco.md","blob":"078dcc0ee3ff184fdcbaa7bf2eeec86677364c6a"},{"url":"https://www.perfectohomesrealestate.com/communities/maras","actions":["noindex"],"path":"content/communities/maras.md","blob":"63b204ce4cdabdd49e1afa5d9815f143995be4ef"},{"url":"https://www.perfectohomesrealestate.com/communities/ollantaytambo","actions":["noindex"],"path":"content/communities/ollantaytambo.md","blob":"88845b44bedb5d9dc98b0ba0009859b2476abfbb"},{"url":"https://www.perfectohomesrealestate.com/communities/pisac","actions":["noindex"],"path":"content/communities/pisac.md","blob":"6f54f32ad203bb8eb130d720ec4d749302840169"},{"url":"https://www.perfectohomesrealestate.com/communities/san-blas","actions":["noindex"],"path":"content/communities/san-blas.md","blob":"81cbcc33248b81f537690c56e59c1fdbd3ef6863"},{"url":"https://www.perfectohomesrealestate.com/communities/san-jeronimo","actions":["noindex"],"path":"content/communities/san-jeronimo.md","blob":"23221a097bbfed62515f0aa39274a6ebf6c450e9"},{"url":"https://www.perfectohomesrealestate.com/communities/san-sebastian","actions":["noindex"],"path":"content/communities/san-sebastian.md","blob":"4b7978afdf1720e6e552e7f321f645e628a24de6"},{"url":"https://www.perfectohomesrealestate.com/communities/urubamba","actions":["noindex"],"path":"content/communities/urubamba.md","blob":"02b30d044a246c146e274d8d9e820b70bab524d9"},{"url":"https://www.perfectohomesrealestate.com/communities/wanchaq","actions":["noindex"],"path":"content/communities/wanchaq.md","blob":"3f2b5e80dee7c004a21fcad4e17ce2f589608549"},{"url":"https://www.perfectohomesrealestate.com/communities/yucay","actions":["noindex"],"path":"content/communities/yucay.md","blob":"fb53cf2ccadf052c87333d26a236bb23c1e614ed"},{"url":"https://www.perfectohomesrealestate.com/peru/hostal-qhispicay-ollantaytambo","actions":["noindex"],"path":"content/peru/hostal-qhispicay-ollantaytambo.md","blob":"f5d07a7fc5bd65f4014ad4d8c628531e627aeb1d"},{"url":"https://www.perfectohomesrealestate.com/peru/predio-victoria","actions":["noindex"],"path":"content/peru/predio-victoria.md","blob":"97968679a6d83c7f46a0e5dc666681cedfd0dc6f"},{"url":"https://www.perfectohomesrealestate.com/peru/siete-cuartones-352-cusco","actions":["noindex"],"path":"content/peru/siete-cuartones-352-cusco.md","blob":"a5a1305de94466eae6deabb3afda757054d0a934"}]
+          const p={...{"id":"perfecto","repo":"jamil-theready/perfecto-homes-website","project":"perfecto-homes-website","direct":false,"expires":"2027-03-23T00:00:00Z","hold":null,"base":"de174acf7c5afee6a612fa4fd4dc97cea02ba232","productionBase":"d219b93024cc8ea36851c8381dfe7370f19db44b"},...pages.find(x=>x.url===process.env.PAGE)}
+          if(!p.path)throw Error("Unknown page")
           const env=process.env,head=env.HEAD_SHA,j={kind:env.KIND,id:env.INCIDENT}
           if(p.hold||Date.parse(p.expires)<=Date.now()||!p.expires||!p.actions.includes(j.kind)||
              !/^[a-f0-9-]{36}$/.test(j.id)||!/^([a-f0-9]{40})$/.test(head)||!/^[a-f0-9]{40}$/.test(env.BASE)||
@@ -44,11 +48,11 @@ jobs:
           }
           async function sourceText(api,sha){
             const b=await api('/git/blobs/'+sha)
-            if(b.encoding!=='base64'||b.size>350000||b.sha!==sha)throw Error('Unsupported file')
+            if(b.encoding!=='base64'||b.size>(p.entry?1200000:350000)||b.sha!==sha)throw Error('Unsupported file')
             return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(b.content),c=>c.charCodeAt(0)))
           }
           function guideOnly(a,b){
-            const start="add('closing-costs-sacramento',",end="add('sell-a-home-sacramento',"
+            const {start,end}=p
             if(a.split(start).length!==2||a.split(end).length!==2||b.split(end).length!==2)return false
             const i=a.indexOf(start),j=a.indexOf(end)
             return j>i&&b.startsWith(a.slice(0,i))&&b.slice(b.indexOf(end))===a.slice(j)&&
@@ -61,25 +65,36 @@ jobs:
             if(bad.sha!==head||base.sha!==p.base||bad.parents.length!==1||bad.parents[0].sha!==p.base||
                bad.files.length!==1||file.filename!==p.path||!['modified','removed'].includes(file.status))return
             // Only release commits enrolled for automatic reversal can be undone.
+            if(bad.commit.message.split('\n').filter(x=>x.startsWith('TRC-Recoverable:')).length!==1)return
             if(!bad.commit.message.split('\n').includes('TRC-Recoverable: '+p.url))return
             const before=await sourceText(api,p.blob)
             const after=file.status==='removed'?'':await sourceText(api,file.sha)
             if(p.id==='sacramento'&&!guideOnly(before,after))return
+            if(p.entry){
+              if(file.status!=='modified')return
+              const a=JSON.parse(before),b=JSON.parse(after)
+              if(!Object.hasOwn(a,p.entry)||Array.isArray(b)||!b||
+                 JSON.stringify(a[p.entry])===JSON.stringify(b[p.entry]))return
+              if(j.kind==='404'&&Object.hasOwn(b,p.entry))return
+              delete a[p.entry];delete b[p.entry]
+              if(JSON.stringify(a)!==JSON.stringify(b))return
+            }
             if(j.kind==='noindex'){
               const clean=after.replace(/robots:\s*\{\s*index:\s*false\s*,?\s*\},\s*/,'')
               if(clean===after||clean!==before)return
             }else if(j.kind==='404'){
-              if(p.id!=='sacramento'&&file.status!=='removed')return
+              if(!p.entry&&p.id!=='sacramento'&&file.status!=='removed')return
             }else if(j.kind!=='5xx'||file.status!=='modified')return
             return base.commit.tree.sha
           }
 
           // Permit the exact enrollment commit adding this workflow alone.
-          if(p.base!==env.BASE){
+          if(p.base===env.BASE)throw Error('Missing workflow installation')
+          {
             const installed=await api('/commits/'+env.BASE)
             if(installed.parents.length!==1||installed.parents[0].sha!==p.base||
                installed.files.length!==1||installed.files[0].filename!=='.github/workflows/trc-page-restore.yml'||
-               installed.files[0].status!=='added')throw Error('Baseline changed')
+               installed.files[0].status!=='modified')throw Error('Baseline changed')
             p.base=env.BASE
           }
           const tree=await regression(api,p,j,head)
