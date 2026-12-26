@@ -64,7 +64,7 @@ jobs:
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,*args): return None
           def read(address,token):
-              request=urllib.request.Request(address,headers={'Authorization':'Bearer '+token})
+              request=urllib.request.Request(address,headers={'User-Agent':'TRC-Perfecto-SEO/1.0','Authorization':'Bearer '+token})
               with urllib.request.build_opener(NoRedirect).open(request,timeout=25) as response:
                   return json.load(response)
           issuer=os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']
