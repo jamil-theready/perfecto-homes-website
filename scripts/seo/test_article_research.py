@@ -1,3 +1,5 @@
+import hashlib
+import os
 import importlib.util
 from pathlib import Path
 import tempfile
@@ -11,6 +13,19 @@ if Path(spec.origin).exists():
     spec.loader.exec_module(research)
 
 class ResearchTests(unittest.TestCase):
+    def setUp(self):
+        digest=hashlib.sha256(b'perfecto\nhow to plan a sacramento garden wall').hexdigest()
+        env=patch.dict(os.environ,TRC_TOPIC_DIGEST=digest)
+        env.start()
+        self.addCleanup(env.stop)
+
+    def test_requires_matching_client_and_topic(self):
+        query='how to plan a sacramento garden wall'
+        rows=[{'keys':['https://example.com/',query],'impressions':35,'position':15,'clicks':0}]
+        for value in ('',hashlib.sha256(('other\n'+query).encode()).hexdigest(),'0'*64):
+            with patch.dict(os.environ,TRC_TOPIC_DIGEST=value):
+                self.assertIsNone(research.choose_gap(rows,[],[],self.policy(),{},date(2026,10,21)))
+
     def test_no_demand_refreshes_sources_without_manufacturing_a_publication_packet(self):
         policy={**self.policy(),'authority_seed_urls':['https://one.gov/a','https://two.org/b'],'conversion_path':'/contact'}
         def fetched(url):return {'url':url,'accessed':str(date.today()),'excerpt':'Verified public reference text.'}

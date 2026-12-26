@@ -45,11 +45,48 @@ jobs:
               print(json.dumps({'workflow_read':False,'http_status':error.code}))
               raise SystemExit(1)
           PY
+  monthly_topic:
+    if: vars.TRC_MONTHLY_TOPIC == 'true' && (github.ref == 'refs/heads/main' && inputs.mode != 'followup')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      id-token: write
+    outputs:
+      digest: ${{ steps.selection.outputs.digest }}
+    steps:
+      - id: selection
+        name: Read current research decision without checking out code
+        shell: bash
+        run: |
+          python3 - <<'PYTHON'
+          import datetime, json, os, re, urllib.parse, urllib.request
+          url='https://trc-jml-blog-dispatch.jamil-3d5.workers.dev/monthly-topic'
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args): return None
+          def read(address,token):
+              request=urllib.request.Request(address,headers={'Authorization':'Bearer '+token})
+              with urllib.request.build_opener(NoRedirect).open(request,timeout=25) as response:
+                  return json.load(response)
+          issuer=os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']
+          token=read(issuer+('&' if '?' in issuer else '?')+urllib.parse.urlencode({'audience':url}),os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN'])['value']
+          plan=read(url,token)
+          if plan.get('client')!='perfecto': raise SystemExit('Client mismatch')
+          if plan.get('held') is True:
+              print('Monthly research held new content')
+          else:
+              today=datetime.datetime.now(datetime.timezone.utc)
+              if plan.get('month')!=today.strftime('%Y-%m') or not re.fullmatch('[a-f0-9]{64}',plan.get('digest','')):
+                  raise SystemExit('Missing or stale research')
+              with open(os.environ['GITHUB_OUTPUT'],'a') as out: print('digest='+plan['digest'],file=out)
+          PYTHON
+
   content:
-    if: github.ref == 'refs/heads/main' && inputs.mode != 'followup'
+    needs: monthly_topic
+    if: needs.monthly_topic.result == 'success' && (github.ref == 'refs/heads/main' && inputs.mode != 'followup')
     # Workflow enabled/disabled state is the live publishing control.
     # The variable is an additional startup brake; use scripts/seo/control.py.
     env:
+      TRC_TOPIC_DIGEST: ${{ needs.monthly_topic.outputs.digest }}
       TRC_SEO_ACTIVE: ${{ vars.TRC_SEO_ACTIVE }}
       GH_TOKEN: ${{ github.token }}
     runs-on: ubuntu-latest

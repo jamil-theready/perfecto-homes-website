@@ -59,7 +59,10 @@ def choose_gap(rows,coverage,page_totals,policy,state,today):
     for item in grouped.values():
         item['position']=item.pop('weighted_position')/max(item['impressions'],1)
         if item['impressions']>=12 and 11<=item['position']<=60:
-            eligible.append(item)
+            import hashlib, os
+            digest=hashlib.sha256(('perfecto\n'+item['query']).encode()).hexdigest()
+            if digest==os.environ.get('TRC_TOPIC_DIGEST'):
+                eligible.append(item)
     return max(eligible,key=lambda x:x['impressions'],default=None)
 
 def validate_public_url(url):
