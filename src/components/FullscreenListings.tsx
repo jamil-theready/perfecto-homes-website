@@ -125,7 +125,7 @@ const META: Record<string, ListingMeta> = {
   "hostal-qhispicay-ollantaytambo": {
     eyebrow: "Ollantaytambo · Cusco",
     tagline:
-      "A boutique hostal at the gateway to Machu Picchu. Steps from the Inca terraces and the morning train, with proven nightly bookings and room to grow into a higher-end stay or wellness concept.",
+      "A boutique hostal at the gateway to Machu Picchu. Steps from the Inca terraces and the morning train, with proven nightly bookings and 12 guest rooms plus two mini apartments across three main floors.",
     cta: "View Hostal Qhispicay",
     stats: [
       { icon: "bed", label: "Rooms", value: "12" },

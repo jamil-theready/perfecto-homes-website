@@ -2,11 +2,11 @@
 title: "Hostal Qhispicay"
 city: "Ollantaytambo, Cusco"
 metaTitle: "Hostal for Sale - Hostal Qhispicay in Ollantaytambo | Perfecto Homes"
-metaDescription: "Fully operational 12-room hostal with 2 mini apartments for sale in Ollantaytambo, Sacred Valley. 125 m² land, 474 m² built across 5 levels. $930,000 USD."
+metaDescription: "Fully operational 12-room hostal with 2 mini apartments for sale in Ollantaytambo, Sacred Valley. 125 m² land, 474 m² built, with 3 main floors and two small utility terraces. $930,000 USD."
 price: "$930,000 USD"
 landArea: "125 m²"
 builtArea: "474 m²"
-floors: "5"
+floors: "3"
 propertyType: "Hostal"
 listingStatus: "Active"
 district: "Ollantaytambo"
@@ -38,11 +38,11 @@ youtubeVideo: "VRF4rBiZpZw"
 
 ## Operating Hostal in Ollantaytambo
 
-Hostal Qhispicay is an operating hospitality property in Ollantaytambo, Cusco. It offers 12 guest rooms, two mini apartments, and rooftop views of the Sacred Valley.
+Hostal Qhispicay is an operating hospitality property in Ollantaytambo, Cusco. It offers 12 guest rooms and two mini apartments across three main floors, plus two small utility terraces for the solar panel and water tank.
 
 ### Property Highlights
 
-- **12 Guest Rooms + 2 Mini Apartments** across 5 levels
+- **12 Guest Rooms + 2 Mini Apartments** across three main floors
 - **474 m² of built space** on a 125 m² land parcel
 - All rooms with **private bathrooms and hot water** (300L solar panel at 70°C)
 - Hotel-quality beds with full linens, pillows, blankets, and duvets
@@ -50,7 +50,7 @@ Hostal Qhispicay is an operating hospitality property in Ollantaytambo, Cusco. I
 - Professional **reception area** with computer cabinet, armchairs, and coffee tables
 - **Laundry facilities** with washing machine
 - **3 m³ water cistern** with two elevated tanks (1,100L + 750L)
-- **Rooftop observatory** with panoramic Sacred Valley views
+- **Two small utility terraces** for the solar panel and water tank
 
 ## Floor-by-Floor Breakdown
 
@@ -79,23 +79,20 @@ Hostal Qhispicay is an operating hospitality property in Ollantaytambo, Cusco. I
 - Best views and natural light on the top floor
 - Perfect for guest breakfasts, socializing, and self-catering
 
-### Cuarto Nivel — Fourth Floor: Expansion Space (113 m²)
+### Utility Terraces
 
-- Flexible area for expansion, storage, or extra guest facilities, enhancing the hostal's capacity
-
-### Quinto Nivel — Fifth Floor: Rooftop Observatory (12 m²)
-
-- Flexible area for expansion, storage, or extra guest facilities
-- Panoramic views of the Sacred Valley and surrounding mountains
+- One small terrace for the solar panel
+- One small terrace for the water tank
+- These are not additional main floors.
 
 ---
 
 ## Key Features at a Glance
 
 - **Prime Location in Historic Philcuhuasi**: Situated on a quiet, tree-lined street in the Urb. Philcuhuasi neighborhood, offering unparalleled proximity to Ollantaytambo's archaeological treasures, local markets, and adventure hubs
-- **Multi-Level Hostal Layout with 12 Rooms + 2 Mini Apartments**: 474 m² of thoughtfully designed space across five levels, featuring 12 guest rooms and 2 mini apartments, all with private bathrooms and hot water via 300L solar panel at 70°C
+- **Multi-Level Hostal Layout with 12 Rooms + 2 Mini Apartments**: The property lists 474 m² of built area, with 12 guest rooms and 2 mini apartments across three main floors, all with private bathrooms and hot water via 300L solar panel at 70°C
 - **Fully Equipped for Immediate Operations**: Kitchen with 4-burner gas stove and oven, refrigerator, blender, and full tableware/utensils for 25 guests. Reception area with 4-person sofa, armchairs, computer cabinet, and coffee tables. Laundry with washing machine.
-- **Rooftop Observatory**: Unique selling point with panoramic views of the Sacred Valley — ideal for stargazing events, yoga sessions, or premium guest experiences
+- **Utility Terraces**: Two small terraces accommodate the solar panel and water tank.
 
 ---
 
