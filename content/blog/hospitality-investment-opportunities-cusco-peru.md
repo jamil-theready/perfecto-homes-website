@@ -20,7 +20,7 @@ keyTakeaways:
   - "Foreigners can buy property and operate hospitality businesses in Peru with clear legal protections"
 faq:
   - question: "What types of hospitality investments are available in the Sacred Valley?"
-    answer: "Options include boutique hotels and hostals with 10 to 20 rooms, established restaurants serving international tourists, and eco lodges offering experiential stays. Perfecto Homes lists turnkey properties like Hostal Qhispicay in Ollantaytambo and Hatuchay Valle Restaurant in Urubamba."
+    answer: "Options include boutique hotels and hostals with 10 to 20 rooms, established restaurants serving international tourists, and eco lodges offering experiential stays. Perfecto Homes lists Hostal Qhispicay in Ollantaytambo."
   - question: "Why is now the right time to invest in Sacred Valley hospitality?"
     answer: "Properties are priced at pre airport valuations before the Chinchero International Airport opens. Turnkey hospitality businesses rarely come to market. And Peru allows foreigners to buy property and run businesses with straightforward legal processes."
   - question: "What are the profit margins for hotels in Cusco and the Sacred Valley?"
@@ -49,7 +49,7 @@ faq:
 
 <p>Peru's culinary scene is world renowned. Lima has multiple restaurants on the World's 50 Best list. That reputation drives food tourism throughout the country. In the Sacred Valley, restaurants that serve quality Peruvian cuisine to international visitors operate in a market with strong pricing power and repeat traffic.</p>
 
-<p><a href="/peru/hatuchay-valle-restaurant-urubamba"><strong>Hatuchay Valle Restaurant in Urubamba</strong></a> is available through Perfecto Homes. Urubamba serves as the commercial center of the Sacred Valley. The restaurant is established, located in a high traffic area, and positioned to benefit from the region's growing visitor numbers. A tourism business for sale in Peru at this level of readiness is not common.</p>
+<p>Urubamba serves as the commercial center of the Sacred Valley. For current hospitality property availability, browse <a href="/peru">our Peru listings</a>.</p>
 
 <h3><strong>Eco Lodges and Experience Properties</strong></h3>
 

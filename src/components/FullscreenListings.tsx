@@ -103,7 +103,7 @@ const META: Record<string, ListingMeta> = {
   "siete-cuartones-352-cusco": {
     eyebrow: "Cusco Historic Center · UNESCO",
     tagline:
-      "A rare exclusive listing inside Cusco's UNESCO World Heritage core. One block from San Blas, a short walk from the Plaza de Armas. Clean title, registered Partida 020221153, offered exclusively through Perfecto Homes.",
+      "A rare exclusive listing inside Cusco's UNESCO World Heritage core. One block from San Blas, a short walk from the Plaza de Armas. Clean title, registered Partida 02021153, offered exclusively through Perfecto Homes.",
     cta: "View Siete Cuartones 352",
     stats: [
       { icon: "tag", label: "Price", value: "$2,900,000" },
@@ -114,10 +114,10 @@ const META: Record<string, ListingMeta> = {
   "predio-victoria": {
     eyebrow: "Sacred Valley · Cusco",
     tagline:
-      "Aerial views, fertile land, and timeless terraces. A working Sacred Valley estate ready for stewardship as a private residence, retreat center, or agricultural venture — minutes from the Urubamba river.",
+      "A 10,000 m² undeveloped parcel in Urubamba with mountain views, in the heart of the Sacred Valley.",
     cta: "View Predio Victoria",
     stats: [
-      { icon: "ruler", label: "Land Area", value: "12 ha" },
+      { icon: "ruler", label: "Land Area", value: "10,000 m² (1 ha)" },
       { icon: "location", label: "Region", value: "Sacred Valley" },
       { icon: "tag", label: "Status", value: "Available" },
     ],
@@ -131,17 +131,6 @@ const META: Record<string, ListingMeta> = {
       { icon: "bed", label: "Rooms", value: "12" },
       { icon: "building", label: "Type", value: "Boutique Hostal" },
       { icon: "location", label: "Area", value: "Ollantaytambo" },
-    ],
-  },
-  "hatuchay-valle-restaurant-urubamba": {
-    eyebrow: "Urubamba · Sacred Valley",
-    tagline:
-      "A storied restaurant in the heart of the valley. Decades of local reputation, a generous courtyard kitchen, and steady tourist foot traffic on the corridor between Cusco and Aguas Calientes.",
-    cta: "View Hatuchay Valle",
-    stats: [
-      { icon: "users", label: "Capacity", value: "120 seats" },
-      { icon: "building", label: "Type", value: "Restaurant" },
-      { icon: "location", label: "Area", value: "Urubamba" },
     ],
   },
 };

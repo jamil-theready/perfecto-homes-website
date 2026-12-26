@@ -27,10 +27,6 @@ const PERU_SEO: Record<string, { title: string; description: string }> = {
     title: "Hostel for Sale in Ollantaytambo, Peru | $930K",
     description: "Operating 12-room hostal with 2 apartments for sale in Ollantaytambo. 474 m² built, 3 main floors and two utility terraces. $930,000 USD.",
   },
-  "hatuchay-valle-restaurant-urubamba": {
-    title: "Restaurant for Sale in Urubamba, Peru | $1.26M",
-    description: "Operating 250 seat restaurant for sale in Urubamba, Sacred Valley of Cusco, Peru. Two floors, full bar, industrial kitchen, 1,764 m\u00B2 of land. $1,260,000.",
-  },
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

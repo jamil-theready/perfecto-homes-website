@@ -66,7 +66,7 @@ faq:
 
 <h3><strong>Restaurants and Food Businesses</strong></h3>
 
-<p>Peru's culinary reputation is global. Restaurants in the Sacred Valley serve both international tourists and a growing domestic travel market. <a href="/peru/hatuchay-valle-restaurant-urubamba">Hatuchay Valle Restaurant in Urubamba</a> offers an established brand and location in the center of the valley's commercial activity.</p>
+<p>Peru's culinary reputation is global. Restaurants in the Sacred Valley serve both international tourists and a growing domestic travel market.</p>
 
 <h3><strong>Land for Development</strong></h3>
 

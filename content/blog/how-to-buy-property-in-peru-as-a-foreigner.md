@@ -67,7 +67,7 @@ faq:
 
 <p>Foreign buyers are drawn here for several reasons. Tourism revenue supports strong rental yields. Land prices remain a fraction of comparable destinations in Mexico, Costa Rica, or Bali. The upcoming <a href="/blog/how-chinchero-airport-will-change-sacred-valley-property-values">Chinchero International Airport</a> will dramatically improve access. And the quality of life is exceptional for the cost.</p>
 
-<p>Perfecto Homes currently lists several Sacred Valley properties worth exploring. <a href="/peru/predio-victoria">Predio Victoria</a> offers prime land in a sought after location. <a href="/peru/hostal-qhispicay-ollantaytambo">Hostal Qhispicay in Ollantaytambo</a> is an operating hospitality business ready for a new owner. And <a href="/peru/hatuchay-valle-restaurant-urubamba">Hatuchay Valle Restaurant in Urubamba</a> presents a turnkey commercial opportunity in the heart of the valley.</p>
+<p>Perfecto Homes currently lists several Sacred Valley properties worth exploring. <a href="/peru/predio-victoria">Predio Victoria</a> offers prime land in a sought after location. <a href="/peru/hostal-qhispicay-ollantaytambo">Hostal Qhispicay in Ollantaytambo</a> is an operating hospitality business ready for a new owner.</p>
 
 <h2><strong>Tips for Foreign Buyers</strong></h2>
 

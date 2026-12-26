@@ -106,11 +106,6 @@ export const PERU_LISTINGS = [
     slug: "hostal-qhispicay-ollantaytambo",
     image: "/images/peru/qhispicay/01-hostal-qhispicay-ollantaytambo-hotel-exterior-facade.jpg",
   },
-  {
-    name: "Hatuchay Valle Restaurant",
-    slug: "hatuchay-valle-restaurant-urubamba",
-    image: "/images/peru/hatuchay-restaurant.jpg",
-  },
 ];
 
 

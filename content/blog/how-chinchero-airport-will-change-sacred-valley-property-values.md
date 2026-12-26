@@ -68,7 +68,6 @@ faq:
 <ul>
 <li data-preset-tag="p"><p><a href="/peru/predio-victoria"><strong>Predio Victoria</strong></a> offers prime land positioned for future development or appreciation.</p></li>
 <li data-preset-tag="p"><p><a href="/peru/hostal-qhispicay-ollantaytambo"><strong>Hostal Qhispicay in Ollantaytambo</strong></a> is an established hospitality business that will benefit directly from increased visitor traffic.</p></li>
-<li data-preset-tag="p"><p><a href="/peru/hatuchay-valle-restaurant-urubamba"><strong>Hatuchay Valle Restaurant in Urubamba</strong></a> sits in the commercial heart of the valley, perfectly placed for the tourism boom ahead.</p></li>
 </ul>
 
 <h2><strong>Risks to Consider</strong></h2>

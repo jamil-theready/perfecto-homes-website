@@ -83,14 +83,6 @@
       "language": "en"
     },
     {
-      "slug": "peru-hatuchay",
-      "url": "/peru/hatuchay-valle-restaurant-urubamba",
-      "title": "Hatuchay Valle restaurant property in Urubamba",
-      "type": "listing",
-      "cluster": "peruInvestment",
-      "language": "en"
-    },
-    {
       "slug": "peru-predio-victoria",
       "url": "/peru/predio-victoria",
       "title": "Predio Victoria land parcel in the Sacred Valley",
@@ -108,10 +100,6 @@
       {
         "url": "/peru/hostal-qhispicay-ollantaytambo",
         "title": "Hostal Qhispicay hospitality investment in Ollantaytambo"
-      },
-      {
-        "url": "/peru/hatuchay-valle-restaurant-urubamba",
-        "title": "Hatuchay Valle restaurant property in Urubamba"
       },
       {
         "url": "/peru/predio-victoria",
