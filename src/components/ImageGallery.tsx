@@ -32,6 +32,7 @@ export default function ImageGallery({
   youtubeVideo,
   localVideo,
   videoPoster,
+  galleryNotice,
   slug,
   city,
 }: {
@@ -40,6 +41,7 @@ export default function ImageGallery({
   youtubeVideo?: string;
   localVideo?: string;
   videoPoster?: string;
+  galleryNotice?: string;
   slug?: string;
   city?: string;
 }) {
@@ -65,6 +67,7 @@ export default function ImageGallery({
     <>
       {/* Gallery Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+        {galleryNotice && <p className="mb-3 text-xs sm:text-sm text-medium-gray">{galleryNotice}</p>}
         <div className="relative grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-2 rounded-2xl overflow-hidden md:h-[60vh]">
           {/* Main Slot: Video or Image */}
           {hasVideo ? (
