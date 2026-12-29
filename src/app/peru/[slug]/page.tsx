@@ -61,10 +61,12 @@ export default async function PeruListingPage({ params }: Props) {
   const allListings = getCollection("peru");
   const otherListings = allListings.filter((l) => l.slug !== slug);
 
-  // Collect images
+  // Collect images. A listing may supply galleryImageN for the detail gallery
+  // while imageN stays the source set used by cards, SEO, and other pages.
   const images: string[] = [];
+  const galleryPrefix = item.galleryImage1 ? "galleryImage" : "image";
   for (let i = 1; i <= 30; i++) {
-    const img = item[`image${i}`] as string | undefined;
+    const img = item[`${galleryPrefix}${i}`] as string | undefined;
     if (img) images.push(img);
   }
 

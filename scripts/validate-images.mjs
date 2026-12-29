@@ -51,6 +51,10 @@ function getImageUrls(data) {
     const key = `image${i}`;
     if (data[key]) urls.push({ field: key, url: data[key] });
   }
+  for (let i = 1; i <= 30; i++) {
+    const key = `galleryImage${i}`;
+    if (data[key]) urls.push({ field: key, url: data[key] });
+  }
   if (Array.isArray(data.images)) {
     data.images.forEach((url, i) => urls.push({ field: `images[${i}]`, url }));
   }
