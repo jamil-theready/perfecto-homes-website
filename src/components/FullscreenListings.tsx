@@ -100,6 +100,17 @@ type ListingMeta = {
 };
 
 const META: Record<string, ListingMeta> = {
+  "oficinas-manuel-prado-cusco": {
+    eyebrow: "Cusco · For Rent / En Alquiler",
+    tagline:
+      "Eight offices for rent on Av. de la Cultura in Manuel Prado. Units from 16 to 60 m², from US$390 per month, with private bathrooms and immediate availability.",
+    cta: "View Offices for Rent",
+    stats: [
+      { icon: "tag", label: "Rent", value: "From US$390/mo" },
+      { icon: "building", label: "Offices", value: "8 units" },
+      { icon: "location", label: "Area", value: "Manuel Prado" },
+    ],
+  },
   "siete-cuartones-352-cusco": {
     eyebrow: "Cusco Historic Center · UNESCO",
     tagline:

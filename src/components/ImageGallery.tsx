@@ -30,27 +30,36 @@ export default function ImageGallery({
   images,
   title,
   youtubeVideo,
+  localVideo,
+  videoPoster,
   slug,
   city,
 }: {
   images: string[];
   title: string;
   youtubeVideo?: string;
+  localVideo?: string;
+  videoPoster?: string;
   slug?: string;
   city?: string;
 }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  if (images.length === 0 && !youtubeVideo) return null;
+  const hasYoutube = Boolean(youtubeVideo);
+  const hasLocalVideo = Boolean(localVideo) && !hasYoutube;
+  const hasVideo = hasYoutube || hasLocalVideo;
+
+  if (images.length === 0 && !hasVideo) return null;
 
   // Build media array: video first if exists, then images
-  const mediaCount = images.length + (youtubeVideo ? 1 : 0);
-  const videoIndex = youtubeVideo ? 0 : -1;
+  const mediaCount = images.length + (hasVideo ? 1 : 0);
+  const videoIndex = hasVideo ? 0 : -1;
 
   const mainImage = images[0];
-  const thumbs = images.slice(1, youtubeVideo ? 4 : 5);
+  const thumbs = images.slice(1, hasVideo ? 4 : 5);
   const remaining = mediaCount - 1 - thumbs.length;
+  const poster = videoPoster || mainImage;
 
   return (
     <>
@@ -58,13 +67,13 @@ export default function ImageGallery({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
         <div className="relative grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-2 rounded-2xl overflow-hidden md:h-[60vh]">
           {/* Main Slot: Video or Image */}
-          {youtubeVideo ? (
+          {hasVideo ? (
             <div
               className="md:col-span-2 md:row-span-2 aspect-[4/3] md:aspect-auto bg-dark relative cursor-pointer group"
               onClick={() => { setCurrentIndex(0); setLightboxOpen(true); }}
             >
               <img
-                src={`https://img.youtube.com/vi/${youtubeVideo}/maxresdefault.jpg`}
+                src={hasYoutube ? `https://img.youtube.com/vi/${youtubeVideo}/maxresdefault.jpg` : poster}
                 alt={`Video tour of ${title}`}
                 className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
               />
@@ -93,10 +102,10 @@ export default function ImageGallery({
           )}
 
           {/* Thumbnail Grid: first 4 images (or 3 if video took main slot + first image moves here) */}
-          {(youtubeVideo ? images.slice(0, 4) : thumbs).map((img, i) => {
-            const mediaIdx = youtubeVideo ? i + 1 : i + 1;
-            const isLast = i === (youtubeVideo ? 3 : thumbs.length - 1);
-            const moreCount = youtubeVideo ? images.length - 4 : remaining;
+          {(hasVideo ? images.slice(0, 4) : thumbs).map((img, i) => {
+            const mediaIdx = i + 1;
+            const isLast = i === (hasVideo ? 3 : thumbs.length - 1);
+            const moreCount = hasVideo ? images.length - 4 : remaining;
             return (
               <div
                 key={i}
@@ -123,7 +132,7 @@ export default function ImageGallery({
               className="md:hidden absolute bottom-4 right-4 bg-white/90 text-dark text-sm font-semibold px-4 py-2 rounded-lg shadow"
               onClick={() => { setCurrentIndex(0); setLightboxOpen(true); }}
             >
-              View All {mediaCount} {youtubeVideo ? "Photos & Video" : "Photos"}
+              View All {mediaCount} {hasVideo ? "Photos & Video" : "Photos"}
             </button>
           )}
         </div>
@@ -177,18 +186,31 @@ export default function ImageGallery({
               className="w-[90vw] max-w-4xl aspect-video"
               onClick={(e) => e.stopPropagation()}
             >
-              <iframe
-                src={`https://www.youtube.com/embed/${youtubeVideo}?autoplay=1`}
-                title="Property Video Tour"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="w-full h-full rounded-lg"
-              />
+              {hasYoutube ? (
+                <iframe
+                  src={`https://www.youtube.com/embed/${youtubeVideo}?autoplay=1`}
+                  title="Property Video Tour"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full rounded-lg"
+                />
+              ) : (
+                <video
+                  src={localVideo}
+                  poster={poster}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="w-full h-full rounded-lg bg-black object-contain"
+                >
+                  Your browser does not support this video.
+                </video>
+              )}
             </div>
           ) : (
             <img
-              src={images[currentIndex]}
-              alt={altFor(images[youtubeVideo ? currentIndex - 1 : currentIndex] ?? mainImage, title, slug, city)}
+              src={images[hasVideo ? currentIndex - 1 : currentIndex]}
+              alt={altFor(images[hasVideo ? currentIndex - 1 : currentIndex] ?? mainImage, title, slug, city)}
               className="max-h-[85vh] max-w-[90vw] object-contain"
               onClick={(e) => e.stopPropagation()}
             />

@@ -180,7 +180,7 @@ export default function Header() {
                   {/* Peru */}
                   <div>
                     <p className="text-[10px] tracking-[0.16em] uppercase text-gray-400 font-semibold mb-3">Peru</p>
-                    <div className="grid grid-cols-3 gap-3 w-[480px]">
+                    <div className="grid grid-cols-4 gap-3 w-[640px]">
                       {PERU_LISTINGS.map((l) => (
                         <Link key={l.slug} href={`/peru/${l.slug}`} className="group/card block" onClick={closeDropdown}>
                           <div className="relative rounded-lg overflow-hidden aspect-[4/3] mb-2">
@@ -300,6 +300,18 @@ export default function Header() {
                   <p className="text-white text-[12px] font-semibold">Peru</p>
                 </div>
               </Link>
+            </div>
+            <div className="space-y-1 pt-2">
+              {PERU_LISTINGS.map((l) => (
+                <Link
+                  key={l.slug}
+                  href={`/peru/${l.slug}`}
+                  className="block py-2 pl-2 text-[14px] text-dark hover:text-gold"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {l.name}
+                </Link>
+              ))}
             </div>
           </MobileSection>
 

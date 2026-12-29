@@ -121,6 +121,7 @@ export default function ContactForm({ className = "" }: { className?: string }) 
             className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm text-dark focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-colors"
           >
             <option value="">I’m not sure yet / General inquiry</option>
+            <option value="Oficinas en Alquiler">Oficinas en Alquiler</option>
             <option value="Hostal Qhispicay">Hostal Qhispicay</option>
             <option value="Predio Victoria">Predio Victoria</option>
             <option value="Siete Cuartones 352">Siete Cuartones 352</option>

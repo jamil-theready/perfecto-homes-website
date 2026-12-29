@@ -10,9 +10,9 @@ export const metadata: Metadata = {
   // area queries ("cusco real estate", where it already sits at position 10.4).
   // Kept short: the root layout appends " | Perfecto Homes" (17 chars), so anything
   // over ~43 here renders past Google's ~60 char display limit.
-  title: "Homes and Land for Sale in Cusco, Peru",
+  title: "Homes, Land, and Offices in Cusco, Peru",
   description:
-    "Browse homes, land, and hospitality property for sale in Cusco, Ollantaytambo, and Urubamba, Peru. Foreign buyers welcome at Perfecto Homes.",
+    "Browse homes, land, and hospitality property for sale in Cusco, Ollantaytambo, and Urubamba, plus offices for rent on Av. de la Cultura from US$390/month.",
   alternates: { canonical: "/peru" },
 };
 
@@ -37,10 +37,10 @@ export default function PeruListingsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-3">Sacred Valley, Peru</p>
           <h1 className="text-2xl sm:text-3xl font-serif font-bold text-dark mb-3">
-            Homes and Land for Sale in Cusco and the Sacred Valley
+            Homes and Land for Sale, Plus Offices for Rent in Cusco
           </h1>
           <p className="text-medium-gray text-lg max-w-2xl">
-            Investment properties in Cusco, Ollantaytambo, and Urubamba. Land, hotels, and commercial opportunities near Machu Picchu.
+            Investment properties in Cusco, Ollantaytambo, and Urubamba. Land, hotels, and commercial offices for rent near Real Plaza and Av. de la Cultura.
           </p>
         </div>
       </section>

@@ -71,6 +71,7 @@ export default function GlobalCTAForm() {
           <label htmlFor="global-property-interest" className="block text-xs font-medium text-medium-gray mb-1">Which property are you interested in?</label>
           <select id="global-property-interest" name="property_interest" defaultValue="" className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm bg-white">
             <option value="">I’m not sure yet / General inquiry</option>
+            <option value="Oficinas en Alquiler">Oficinas en Alquiler</option>
             <option value="Hostal Qhispicay">Hostal Qhispicay</option>
             <option value="Predio Victoria">Predio Victoria</option>
             <option value="Siete Cuartones 352">Siete Cuartones 352</option>

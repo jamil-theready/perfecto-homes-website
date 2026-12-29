@@ -92,6 +92,11 @@ export const COMMUNITIES = [
 
 export const PERU_LISTINGS = [
   {
+    name: "Oficinas en Alquiler",
+    slug: "oficinas-manuel-prado-cusco",
+    image: "/images/listings/oficinas-manuel-prado-cusco/01-building-facade-av-de-la-cultura-cusco.jpg",
+  },
+  {
     name: "Calle Siete Cuartones 352",
     slug: "siete-cuartones-352-cusco",
     image: "/images/listings/siete-cuartones-352-cusco/01-courtyard.jpg",
