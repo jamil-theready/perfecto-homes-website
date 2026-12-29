@@ -112,6 +112,7 @@ export default async function PeruListingPage({ params }: Props) {
             youtubeVideo={item.youtubeVideo as string | undefined}
             localVideo={item.localVideo as string | undefined}
             videoPoster={item.videoPoster as string | undefined}
+            galleryNotice={item.galleryNotice as string | undefined}
             slug={slug}
             city={item.city as string | undefined}
           />
