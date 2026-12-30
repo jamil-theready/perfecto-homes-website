@@ -15,6 +15,10 @@ export async function generateStaticParams() {
 }
 
 const PERU_SEO: Record<string, { title: string; description: string }> = {
+  "oficinas-manuel-prado-cusco": {
+    title: "Offices for Rent in Cusco | From US$390/month",
+    description: "8 offices for rent on Av. de la Cultura, Manuel Prado, Cusco. 16 to 60 m2, from US$390/month. Private bathrooms. Available now.",
+  },
   "siete-cuartones-352-cusco": {
     title: "Cusco Historic Center Property for Sale | $2.9M",
     description: "Exclusive listing inside Cusco's UNESCO historic center, one block from San Blas. Registered Partida 02021153, 947.5 m2. $2,900,000 USD.",
@@ -40,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Property type + location + price fills the SERP line; the brand suffix only
     // pushed these into truncation.
     title: { absolute: title },
-    description: seo?.description || (item.metaDescription as string) || `${item.title} - Property for sale in Peru's Sacred Valley. ${item.price}`,
+    description: seo?.description || (item.metaDescription as string) || `${item.title} in Peru. ${item.price}`,
     alternates: { canonical: `/peru/${slug}` },
     openGraph: {
       images: ogImage ? [{ url: ogImage, width: 1200, height: 630, alt: title }] : undefined,
@@ -57,15 +61,28 @@ export default async function PeruListingPage({ params }: Props) {
   const allListings = getCollection("peru");
   const otherListings = allListings.filter((l) => l.slug !== slug);
 
-  // Collect images
+  // Collect images. A listing may supply galleryImageN for the detail gallery
+  // while imageN stays the source set used by cards, SEO, and other pages.
   const images: string[] = [];
+  const galleryPrefix = item.galleryImage1 ? "galleryImage" : "image";
   for (let i = 1; i <= 30; i++) {
-    const img = item[`image${i}`] as string | undefined;
+    const img = item[`${galleryPrefix}${i}`] as string | undefined;
     if (img) images.push(img);
   }
 
   const status = ((item.listingStatus as string) || "active").toLowerCase();
+  const isRent = String(item.listingType || "").toLowerCase() === "rent" || status.includes("rent");
+  const isAvailable = status === "active" || isRent;
+  const statusLabel = isRent ? "For Rent / En Alquiler" : ((item.listingStatus as string) || "Active");
   const address = (item.location as string) || (item.city as string) || "Sacred Valley, Peru";
+  const listingContacts = [
+    item.contactName1 && item.contactPhone1
+      ? { name: String(item.contactName1), phone: String(item.contactPhone1), wa: String(item.contactWa1 || "") }
+      : null,
+    item.contactName2 && item.contactPhone2
+      ? { name: String(item.contactName2), phone: String(item.contactPhone2), wa: String(item.contactWa2 || "") }
+      : null,
+  ].filter(Boolean) as { name: string; phone: string; wa: string }[];
 
   return (
     <div>
@@ -73,7 +90,8 @@ export default async function PeruListingPage({ params }: Props) {
         title={item.title as string}
         price={item.price as string}
         location={address}
-        description={(item.metaDescription as string) || `${item.title} - Property for sale in Peru's Sacred Valley. ${item.price}`}
+        description={(item.metaDescription as string) || `${item.title} in Peru. ${item.price}`}
+        listingType={isRent ? "rent" : "sale"}
         image={item.image1 as string | undefined}
         url={`/peru/${slug}`}
       />
@@ -87,7 +105,18 @@ export default async function PeruListingPage({ params }: Props) {
         </div>
 
         {/* Photo Gallery */}
-        {images.length > 0 && <ImageGallery images={images} title={item.title as string} youtubeVideo={item.youtubeVideo as string | undefined} slug={slug} city={item.city as string | undefined} />}
+        {images.length > 0 && (
+          <ImageGallery
+            images={images}
+            title={item.title as string}
+            youtubeVideo={item.youtubeVideo as string | undefined}
+            localVideo={item.localVideo as string | undefined}
+            videoPoster={item.videoPoster as string | undefined}
+            galleryNotice={item.galleryNotice as string | undefined}
+            slug={slug}
+            city={item.city as string | undefined}
+          />
+        )}
 
         {/* Title + Price Bar */}
         <section className="bg-white border-b border-gray-100">
@@ -108,10 +137,14 @@ export default async function PeruListingPage({ params }: Props) {
                   {item.price as string}
                 </p>
                 <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full uppercase tracking-wide ${
-                  status === "active" ? "bg-green-50 text-green-600 border border-green-200" : "bg-red-50 text-red-600 border border-red-200"
+                  isRent
+                    ? "bg-gold/10 text-gold border border-gold/30"
+                    : isAvailable
+                      ? "bg-green-50 text-green-600 border border-green-200"
+                      : "bg-red-50 text-red-600 border border-red-200"
                 }`}>
-                  <span className={`w-1.5 h-1.5 rounded-full ${status === "active" ? "bg-green-500 animate-pulse" : "bg-red-500"}`} />
-                  {item.listingStatus as string || "Active"}
+                  <span className={`w-1.5 h-1.5 rounded-full ${isRent ? "bg-gold animate-pulse" : isAvailable ? "bg-green-500 animate-pulse" : "bg-red-500"}`} />
+                  {statusLabel}
                 </span>
               </div>
             </div>
@@ -158,7 +191,8 @@ export default async function PeruListingPage({ params }: Props) {
                   <h2 className="text-xl font-serif font-bold text-dark mb-4">Property Details</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
                     <DetailRow label="Property Type" value={item.propertyType as string} />
-                    <DetailRow label="Status" value={(item.listingStatus as string) || "Active"} />
+                    <DetailRow label="Status" value={statusLabel} />
+                    {item.location && <DetailRow label="Address" value={item.location as string} />}
                     {item.landArea && <DetailRow label="Land Area" value={item.landArea as string} />}
                     {item.builtArea && <DetailRow label="Built Area" value={item.builtArea as string} />}
                     {item.floors && <DetailRow label="Floors" value={String(item.floors)} />}
@@ -193,6 +227,29 @@ export default async function PeruListingPage({ params }: Props) {
                       WhatsApp {PHONE}
                     </a>
                     <p className="text-center text-xs text-medium-gray">or use the form below</p>
+                    {listingContacts.length > 0 && (
+                      <div className="mt-4 pt-4 border-t border-gray-100 space-y-3">
+                        <p className="text-xs text-medium-gray uppercase tracking-wider">Listing contacts</p>
+                        {listingContacts.map((contact) => (
+                          <div key={contact.phone} className="text-sm">
+                            <p className="font-semibold text-dark">{contact.name}</p>
+                            <a href={`tel:${contact.phone.replace(/[^0-9+]/g, "")}`} className="text-medium-gray hover:text-gold">
+                              {contact.phone}
+                            </a>
+                            {contact.wa && (
+                              <a
+                                href={`https://wa.me/${contact.wa}?text=${encodeURIComponent("Hi, I am interested in " + (item.title as string) + " (" + (item.price as string) + ")")}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block text-gold text-xs font-semibold mt-0.5 hover:underline"
+                              >
+                                WhatsApp {contact.name}
+                              </a>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   {/* Inquiry Form */}
@@ -244,6 +301,11 @@ export default async function PeruListingPage({ params }: Props) {
                         <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent pt-10 pb-3 px-4">
                           <p className="text-white text-xl font-bold tracking-tight">{l.price as string}</p>
                         </div>
+                        {String(l.listingType || "").toLowerCase() === "rent" && (
+                          <span className="absolute top-3 left-3 bg-gold text-white text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                            For Rent / En Alquiler
+                          </span>
+                        )}
                       </div>
                       <div className="px-4 pt-4 pb-5">
                         <h3 className="text-dark font-semibold text-base leading-snug">{l.title as string}</h3>

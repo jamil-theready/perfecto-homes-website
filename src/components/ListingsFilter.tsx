@@ -4,6 +4,19 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import type { ContentItem } from "@/lib/content";
 
+function numericPrice(listing: ContentItem): number {
+  const explicit = Number(listing.priceNumeric);
+  if (Number.isFinite(explicit) && explicit > 0) return explicit;
+
+  const match = String(listing.price || "").match(/(\d[\d,]*(?:\.\d+)?)\s*(million|m|k)?/i);
+  if (!match) return 0;
+
+  const amount = Number(match[1].replace(/,/g, ""));
+  const unit = (match[2] || "").toLowerCase();
+  const multiplier = unit === "m" || unit === "million" ? 1_000_000 : unit === "k" ? 1_000 : 1;
+  return Number.isFinite(amount) ? amount * multiplier : 0;
+}
+
 export default function ListingsFilter({
   listings,
   markets,
@@ -24,12 +37,12 @@ export default function ListingsFilter({
     let result = [...listings];
 
     if (market !== "all") result = result.filter((l) => l.market === market);
-    if (city !== "all") result = result.filter((l) => l.city === city);
+    if (city !== "all") result = result.filter((l) => String(l.city || "").split(",")[0].trim() === city);
     if (type !== "all") result = result.filter((l) => l.propertyType === type);
 
     result.sort((a, b) => {
-      const pa = Number(a.priceNumeric || 0);
-      const pb = Number(b.priceNumeric || 0);
+      const pa = numericPrice(a);
+      const pb = numericPrice(b);
       if (sort === "price-asc") return pa - pb;
       return pb - pa;
     });
@@ -114,6 +127,7 @@ export default function ListingsFilter({
 
 function ListingCard({ listing }: { listing: ContentItem }) {
   const status = (listing.status as string) || (listing.listingStatus as string) || "active";
+  const isRent = String(listing.listingType || "").toLowerCase() === "rent" || String(status).toLowerCase().includes("rent");
   const featuredImage = (listing.featuredImage as string) || (listing.image1 as string) || "/images/placeholder.jpg";
   const href = `/peru/${listing.slug}`;
 
@@ -134,6 +148,11 @@ function ListingCard({ listing }: { listing: ContentItem }) {
           <p className="text-white text-xl font-bold tracking-tight">{listing.price as string}</p>
         </div>
         {/* Status badge */}
+        {isRent && (
+          <span className="absolute top-3 left-3 bg-gold text-white text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">
+            For Rent / En Alquiler
+          </span>
+        )}
         {status === "pending" && (
           <span className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-amber-600 text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">
             Pending
@@ -175,6 +194,12 @@ function ListingCard({ listing }: { listing: ContentItem }) {
             <span className="flex items-center gap-1">
               <svg className="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
               <span>{listing.landArea as string}</span>
+            </span>
+          )}
+          {listing.builtArea && (
+            <span className="flex items-center gap-1">
+              <svg className="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" /></svg>
+              <span>{listing.builtArea as string}</span>
             </span>
           )}
         </div>

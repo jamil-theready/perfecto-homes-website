@@ -93,6 +93,7 @@ export function PropertyJsonLd({
   description,
   image,
   url,
+  listingType,
 }: {
   title: string;
   price: string;
@@ -100,8 +101,10 @@ export function PropertyJsonLd({
   description: string;
   image?: string;
   url: string;
+  listingType?: "rent" | "sale";
 }) {
   const numericPrice = price.replace(/[^0-9.]/g, "");
+  const isRent = listingType === "rent";
 
   const data = {
     "@context": "https://schema.org",
@@ -114,6 +117,15 @@ export function PropertyJsonLd({
       "@type": "Offer",
       price: numericPrice,
       priceCurrency: "USD",
+      ...(isRent && {
+        businessFunction: "http://purl.org/goodrelations/v1#LeaseOut",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: numericPrice,
+          priceCurrency: "USD",
+          unitText: "MONTH",
+        },
+      }),
     },
     address: {
       "@type": "PostalAddress",

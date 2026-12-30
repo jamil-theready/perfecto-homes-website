@@ -188,7 +188,7 @@ export default async function TeamMemberPage({ params }: Props) {
             </h2>
             <p className="text-medium-gray text-sm mb-8">
               {hasPeruListings
-                ? "Investment properties in Peru's Sacred Valley"
+                ? "Homes, land, hospitality, and offices in Peru"
                 : "Current and recent properties"}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
