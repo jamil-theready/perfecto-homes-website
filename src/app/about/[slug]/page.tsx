@@ -154,7 +154,7 @@ export default async function TeamMemberPage({ params }: Props) {
               {/* Background Timeline */}
               {hasBackground && background.length > 0 && (
                 <div>
-                  <h3 className="text-xs font-semibold tracking-[0.3em] uppercase text-dark mb-6">Background</h3>
+                  <h2 className="text-xs font-semibold tracking-[0.3em] uppercase text-dark mb-6">Background</h2>
                   <div className="space-y-5">
                     {background.map((item, i) => (
                       <div key={i} className="border-l-2 border-gold/30 pl-4">

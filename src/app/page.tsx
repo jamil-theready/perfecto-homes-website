@@ -52,9 +52,9 @@ export default function HomePage() {
               href="#peru"
               className="group flex-1 bg-white rounded-[10px] overflow-clip p-5 flex flex-col justify-center items-start shadow-[0_1px_3px_rgba(0,0,0,0.25)] hover:shadow-md transition-shadow"
             >
-              <h4 className="text-[18px] font-medium text-dark tracking-[-0.05em] leading-[1.4] mb-3">
+              <h2 className="text-[18px] font-medium text-dark tracking-[-0.05em] leading-[1.4] mb-3">
                 Peru
-              </h4>
+              </h2>
               <div className="relative w-full h-[83px]">
                 <Image
                   src="/images/hero/peru.png"

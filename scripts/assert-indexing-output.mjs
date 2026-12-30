@@ -34,6 +34,11 @@ for (const url of urls) {
   const file = path.join(output, parsed.pathname === "/" ? "index.html" : `${parsed.pathname}.html`);
   assert.ok(fs.existsSync(file), `Sitemap URL has no exported HTML: ${url}`);
   const html = fs.readFileSync(file, "utf8");
+  const ranks = [...html.matchAll(/<h([1-6])\b/gi)].map((match) => Number(match[1]));
+  assert.equal(ranks.filter((rank) => rank === 1).length, 1, `Expected a single page heading: ${url}`);
+  for (let i = 1; i < ranks.length; i++) {
+    assert.ok(ranks[i] <= ranks[i - 1] + 1, `Skipped heading level h${ranks[i - 1]} to h${ranks[i]}: ${url}`);
+  }
   assert.ok(html.includes(`<link rel="canonical" href="${url}"`), `Sitemap URL lacks its own canonical: ${url}`);
   assert.ok(!/<meta name="robots" content="[^"]*noindex/.test(html), `Sitemap includes a noindex page: ${url}`);
 }

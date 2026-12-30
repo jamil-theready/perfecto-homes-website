@@ -163,9 +163,9 @@ function ListingCard({ listing }: { listing: ContentItem }) {
       {/* Content */}
       <div className="px-4 pt-4 pb-5 flex-1 flex flex-col">
         {/* Title + Address */}
-        <h3 className="text-dark font-semibold text-base leading-snug">
+        <h2 className="text-dark font-semibold text-base leading-snug">
           {listing.title as string}
-        </h3>
+        </h2>
         <p className="text-medium-gray text-[13px] mt-0.5 mb-3">
           {(listing.address as string) || (listing.city as string) || ""}
         </p>

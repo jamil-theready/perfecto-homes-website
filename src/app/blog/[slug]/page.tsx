@@ -337,9 +337,9 @@ export default async function BlogPostPage({ params }: Props) {
                   <p className="text-[10px] font-semibold tracking-[0.28em] text-gold uppercase mb-4">
                     Stay Updated
                   </p>
-                  <h4 className="text-dark text-[18px] font-medium tracking-[-0.02em] leading-tight mb-4">
+                  <h2 className="text-dark text-[18px] font-medium tracking-[-0.02em] leading-tight mb-4">
                     New listings & market insights, monthly.
-                  </h4>
+                  </h2>
                   <Link
                     href="/#newsletter"
                     className="inline-flex items-center gap-2 text-gold text-sm font-medium hover:underline"

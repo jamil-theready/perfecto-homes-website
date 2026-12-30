@@ -63,14 +63,22 @@ test('blocked analytics callback has a bounded navigation fallback', async () =>
   await submitLeadIntake({ formData: c.formData, formName: 'contact_form' });
   assert.ok(Date.now() - start < 1800);
 });
-test('secondary email failure cannot reject a lead already committed by the native intake',async()=>{
- const c=setup();window.gtag=undefined;c.formData.set('access_key','test-key');let emails=0;
- globalThis.fetch=async(url,request)=>{
-  if(url.includes('web3forms')){emails++;assert.equal(request.keepalive,true);throw Error('email provider unavailable');}
-  return {ok:true,json:async()=>({ok:true,status:'accepted'})};
- };
- await submitLeadIntake({formData:c.formData,formName:'contact_form'});
- await new Promise(resolve=>setImmediate(resolve));assert.equal(emails,1);
+test('accepted leads go to the Perfecto n8n intake once with Resend delivery and no legacy email request', async () => {
+  const c = setup();
+  window.gtag = undefined;
+  c.formData.set('access_key', 'legacy-key-must-never-be-sent');
+  const sent = [];
+  globalThis.fetch = async (url, request) => {
+    sent.push({ url, request });
+    return { ok: true, json: async () => ({ ok: true, status: 'accepted' }) };
+  };
+  await submitLeadIntake({ formData: c.formData, formName: 'contact_form' });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].url, 'https://thereadyconsult.app.n8n.cloud/webhook/perfecto-lead-intake');
+  assert.equal(sent[0].request.method, 'POST');
+  assert.equal(JSON.parse(sent[0].request.body).email_delivery, 'resend-v1');
+  assert.doesNotMatch(sent[0].request.body, /access_key|legacy-key-must-never-be-sent/);
 });
 test('a duplicate never emits secondary email and a form-provided retry identity is preserved',async()=>{
  const c=setup('duplicate');c.formData.set('access_key','test-key');c.formData.set('event_id','retry-identity');let emails=0;

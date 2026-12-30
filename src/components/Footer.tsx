@@ -36,7 +36,7 @@ export default function Footer() {
 
             {/* Peru Listings */}
             <div>
-              <h4 className="text-xs font-semibold tracking-widest uppercase mb-4 text-gray-400">Peru Listings</h4>
+              <h2 className="text-xs font-semibold tracking-widest uppercase mb-4 text-gray-400">Peru Listings</h2>
               <ul className="space-y-2">
                 {PERU_LISTINGS.map((l) => (
                   <li key={l.slug}>
@@ -56,7 +56,7 @@ export default function Footer() {
 
             {/* Sacred Valley */}
             <div>
-              <h4 className="text-xs font-semibold tracking-widest uppercase mb-4 text-gray-400">Sacred Valley</h4>
+              <h2 className="text-xs font-semibold tracking-widest uppercase mb-4 text-gray-400">Sacred Valley</h2>
               <ul className="space-y-2">
                 {SACRED_VALLEY_SLUGS.map((c) => (
                   <li key={c.slug}>
@@ -70,7 +70,7 @@ export default function Footer() {
 
             {/* Cusco City */}
             <div>
-              <h4 className="text-xs font-semibold tracking-widest uppercase mb-4 text-gray-400">Cusco City</h4>
+              <h2 className="text-xs font-semibold tracking-widest uppercase mb-4 text-gray-400">Cusco City</h2>
               <ul className="space-y-2">
                 {CUSCO_CITY_SLUGS.map((c) => (
                   <li key={c.slug}>
@@ -84,7 +84,7 @@ export default function Footer() {
 
             {/* Resources */}
             <div>
-              <h4 className="text-xs font-semibold tracking-widest uppercase mb-4 text-gray-400">Resources</h4>
+              <h2 className="text-xs font-semibold tracking-widest uppercase mb-4 text-gray-400">Resources</h2>
               <ul className="space-y-2">
                 <li><Link href="/blog/how-to-buy-property-in-peru-as-a-foreigner" className="text-sm text-gray-300 hover:text-gold transition-colors">Buyer Guide</Link></li>
                 <li><Link href="/blog/why-invest-in-sacred-valley-real-estate" className="text-sm text-gray-300 hover:text-gold transition-colors">Investment Guide</Link></li>
@@ -95,7 +95,7 @@ export default function Footer() {
 
             {/* About */}
             <div>
-              <h4 className="text-xs font-semibold tracking-widest uppercase mb-4 text-gray-400">About Us</h4>
+              <h2 className="text-xs font-semibold tracking-widest uppercase mb-4 text-gray-400">About Us</h2>
               <ul className="space-y-2">
                 <li><Link href="/about/elisban-gonzales" className="text-sm text-gray-300 hover:text-gold transition-colors">Elisban</Link></li>
                 <li><Link href="/about/alfredo-gonzalez" className="text-sm text-gray-300 hover:text-gold transition-colors">Alfredo</Link></li>
