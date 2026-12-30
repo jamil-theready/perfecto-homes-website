@@ -4,6 +4,19 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import type { ContentItem } from "@/lib/content";
 
+function numericPrice(listing: ContentItem): number {
+  const explicit = Number(listing.priceNumeric);
+  if (Number.isFinite(explicit) && explicit > 0) return explicit;
+
+  const match = String(listing.price || "").match(/(\d[\d,]*(?:\.\d+)?)\s*(million|m|k)?/i);
+  if (!match) return 0;
+
+  const amount = Number(match[1].replace(/,/g, ""));
+  const unit = (match[2] || "").toLowerCase();
+  const multiplier = unit === "m" || unit === "million" ? 1_000_000 : unit === "k" ? 1_000 : 1;
+  return Number.isFinite(amount) ? amount * multiplier : 0;
+}
+
 export default function ListingsFilter({
   listings,
   markets,
@@ -28,8 +41,8 @@ export default function ListingsFilter({
     if (type !== "all") result = result.filter((l) => l.propertyType === type);
 
     result.sort((a, b) => {
-      const pa = Number(a.priceNumeric || 0);
-      const pb = Number(b.priceNumeric || 0);
+      const pa = numericPrice(a);
+      const pb = numericPrice(b);
       if (sort === "price-asc") return pa - pb;
       return pb - pa;
     });
