@@ -46,9 +46,15 @@ export default function PeruCommunitiesIndexPage() {
             Live in the <span className="text-gold">Sacred Valley</span>
           </h1>
           <p className="mt-6 text-medium-gray text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            The Andean valley between Cusco and Machu Picchu — fertile, storied,
-            and steadily growing as Chinchero airport approaches. Explore the
-            towns where we work.
+            Explore the towns of the Sacred Valley and the districts of Cusco below.
+            If you’re choosing where to buy,{" "}
+            <Link href="/communities" className="text-dark underline decoration-gold underline-offset-4">
+              compare neighborhoods for everyday life
+            </Link>{" "}
+            or see how location matters for{" "}
+            <Link href="/blog/hospitality-investment-opportunities-cusco-peru" className="text-dark underline decoration-gold underline-offset-4">
+              hotels and restaurants in the region
+            </Link>.
           </p>
         </div>
       </section>

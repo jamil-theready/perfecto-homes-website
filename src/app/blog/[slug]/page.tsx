@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { getItemBySlug, markdownToHtml, getCollectionSlugs } from "@/lib/content";
+import { getCollection, getItemBySlug, markdownToHtml, getCollectionSlugs } from "@/lib/content";
 import { BlogPostJsonLd } from "@/components/JsonLd";
 import { TEAM } from "@/lib/constants";
 import ReadingProgress from "@/components/ReadingProgress";
@@ -54,12 +54,22 @@ function getReadingTime(content: string): number {
   return Math.max(1, Math.ceil(words / 230));
 }
 
+// Use the public blog collection only. Adjacent articles give each new post a
+// route from an existing guide without repeating links already in its copy.
+const guides = getCollection("blog")
+  .map(({ slug, title, date }) => ({ slug, title, time: Date.parse(String(date)) || 0 }))
+  .sort((a, b) => b.time - a.time || a.slug.localeCompare(b.slug, "en"));
+
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = getItemBySlug("blog", slug);
   if (!post) notFound();
 
   const htmlContent = await markdownToHtml(post.content);
+  const position = guides.findIndex((guide) => guide.slug === slug);
+  const related = [guides[position - 1], guides[position + 1]].filter(
+    (guide) => guide && !htmlContent.includes(`href="/blog/${guide.slug}"`)
+  );
   const readingTime = getReadingTime(post.content);
   const author = TEAM.find(
     (m) => m.slug.split("-")[0] === (post.author as string)
@@ -281,6 +291,24 @@ export default async function BlogPostPage({ params }: Props) {
                     }}
                   />
                 </div>
+              )}
+
+              {related.length > 0 && (
+                <nav aria-label="More property guides" className="mt-10 pt-6 border-t border-gray-100">
+                  <h2 className="text-xl font-serif font-bold text-dark mb-4">More property guides</h2>
+                  <ul className="flex gap-4 snap-x snap-mandatory overflow-x-auto pb-2">
+                    {related.map((guide) => (
+                      <li key={guide.slug} className="snap-start shrink-0 grow basis-4/5 sm:basis-0">
+                        <Link
+                          href={`/blog/${guide.slug}`}
+                          className="block h-full rounded-xl border border-gray-200 p-4 text-dark font-medium underline decoration-gold underline-offset-4 hover:decoration-dark focus-visible:outline-offset-[-2px]"
+                        >
+                          {guide.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
               )}
 
               {/* Mobile share buttons */}

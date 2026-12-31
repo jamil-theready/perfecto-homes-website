@@ -83,10 +83,10 @@ export default function PeruCommunitiesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7, delay: 0.4 }}
-            className="mt-8 flex justify-center"
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4"
           >
             <Link
-              href="/communities/peru"
+              href="/communities"
               className="group inline-flex items-center gap-2 bg-white hover:bg-gold hover:text-white hover:border-gold text-dark border border-dark/15 font-semibold px-7 py-3 rounded-full transition-colors text-sm shadow-sm"
             >
               View all communities
@@ -94,6 +94,12 @@ export default function PeruCommunitiesSection() {
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
               </svg>
+            </Link>
+            <Link
+              href="/communities/peru"
+              className="text-sm font-medium text-dark underline decoration-gold underline-offset-4 hover:decoration-dark"
+            >
+              Browse by region
             </Link>
           </motion.div>
         </div>

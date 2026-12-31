@@ -42,8 +42,8 @@ jobs:
           const origin='https://www.perfectohomesrealestate.com',repo='jamil-theready/perfecto-homes-website'
           const enrolled=new Map([
             [origin+'/blog','53c806daf5ca653f5a86311ef021b96aa56bcd55'],
-            [origin+'/communities','ddc7e82be956a9442212df411035baf7d707ff68'],
-            [origin+'/communities/peru','44686a8333fb0ae3806c3bd8abd862eeabdfcc3f']
+            [origin+'/communities','1baf81450fa64f42a86beb74cf8468e5e550f604'],
+            [origin+'/communities/peru','d0e70e8c344065d775341e8e80833653d00ce6f0']
           ])
           const blob=enrolled.get(env.PAGE)
           if(!blob||env.KIND!=='noindex'||Date.now()>=Date.parse('2027-03-23T00:00:00Z')||

@@ -26,6 +26,9 @@ const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[
 assert.ok(urls.length > 0, "Sitemap has no URLs");
 assert.equal(new Set(urls).size, urls.length, "Sitemap contains duplicate URLs");
 
+// Check visible anchor text in the exported page body. Menus, preload hints
+// and serialized Next.js data are not contextual links.
+const links = new Map();
 for (const url of urls) {
   const parsed = new URL(url);
   assert.equal(parsed.origin, site, `Sitemap contains a foreign origin: ${url}`);
@@ -40,7 +43,43 @@ for (const url of urls) {
     assert.ok(ranks[i] <= ranks[i - 1] + 1, `Skipped heading level h${ranks[i - 1]} to h${ranks[i]}: ${url}`);
   }
   assert.ok(html.includes(`<link rel="canonical" href="${url}"`), `Sitemap URL lacks its own canonical: ${url}`);
-  assert.ok(!/<meta name="robots" content="[^"]*noindex/.test(html), `Sitemap includes a noindex page: ${url}`);
+  assert.ok(!/<meta name="(?:robots|googlebot)" content="[^"]*\b(?:noindex|nofollow|none)\b/i.test(html), `Sitemap includes a restricted page: ${url}`);
+  const visible = html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  const main = visible.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
+  const anchors = [];
+  for (const [, attrs, body] of main.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const href = attrs.match(/\shref=["']([^"']+)["']/i)?.[1];
+    const text = body.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+    if (!href || !text || /\srel=["'][^"']*\bnofollow\b/i.test(attrs)) continue;
+    anchors.push({ href: href.startsWith(site + "/") ? href.slice(site.length) : href, text });
+  }
+  links.set(parsed.pathname, anchors);
+}
+
+function requireLink(from, to, label) {
+  assert.ok(links.has(from) && links.has(to), `Missing public sitemap route for ${from} → ${to}`);
+  assert.ok(links.get(from).some(({ href, text }) => href === to && (!label || text === label)),
+    `Missing crawlable link from ${from} to ${to}${label ? ` (${label})` : ""}`);
+}
+
+const hospitality = "/blog/hospitality-investment-opportunities-cusco-peru";
+requireLink("/", "/communities", "View all communities");
+requireLink("/", "/communities/peru");
+requireLink("/communities", "/communities/peru");
+requireLink("/communities/peru", "/communities");
+requireLink("/communities", hospitality);
+requireLink("/communities/peru", hospitality);
+
+// A missing or noindex post could disappear from both the sitemap and export.
+// Use the same public content directory as the blog, never the draft queue.
+const guides = fs.readdirSync(new URL("../content/blog/", import.meta.url))
+  .filter((file) => file.endsWith(".md"))
+  .map((file) => `/blog/${file.slice(0, -3)}`);
+for (const guide of guides) {
+  requireLink("/blog", guide);
+  assert.ok(guides.length === 1 || guides.some((other) =>
+    other !== guide && links.get(other)?.some(({ href }) => href === guide)
+  ), `No other guide links to ${guide}`);
 }
 
 // Derive expected routes from real exported HTML. This automatically covers newly
