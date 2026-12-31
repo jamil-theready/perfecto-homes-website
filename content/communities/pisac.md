@@ -1,14 +1,16 @@
 ---
 title: "Pisac"
 slug: "pisac"
-metaTitle: "Pisac Peru Real Estate | Sacred Valley"
-metaDescription: "Pisac real estate in Peru's Sacred Valley: an artisan market town with ancient ruins, expat community and accessible land prices."
+metaTitle: "Pisac Real Estate in Peru: Homes and Land"
+metaDescription: "Compare homes near Pisac’s market with land outside town in Peru’s Sacred Valley. See what to check on a visit and ask about current availability."
 heroImage: "/images/hero/peru-landscape.jpg"
 ---
 
-## Pisac: The Sacred Valley's Cultural Gateway
+## Buying a home or land in Pisac
 
-Pisac sits at the eastern entrance to the Sacred Valley, about 45 minutes from Cusco. The town is famous for two things: its dramatic Inca ruins clinging to the mountainside above, and its iconic Sunday market where artisans from across the region gather to sell textiles, ceramics, jewelry, and produce. For real estate buyers, Pisac offers something more — one of the most active expat and wellness communities in Peru.
+Would you rather walk to Pisac’s market or have more space outside town? For a home near the plaza, visit on a busy market day and walk the route with groceries. Come back in the evening to check the noise. For land outside town, walk the access road and ask how water reaches the property.
+
+[Ask Perfecto Homes what’s available in Pisac](/contact). Tell us your budget and whether you prefer a house in town or a plot of land.
 
 ### A Market Town with Deep Roots
 
