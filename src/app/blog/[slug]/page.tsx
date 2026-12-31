@@ -296,7 +296,7 @@ export default async function BlogPostPage({ params }: Props) {
               {related.length > 0 && (
                 <nav aria-label="More property guides" className="mt-10 pt-6 border-t border-gray-100">
                   <h2 className="text-xl font-serif font-bold text-dark mb-4">More property guides</h2>
-                  <ul className="flex gap-4 snap-x snap-mandatory overflow-x-auto pb-2">
+                  <ul className="flex gap-4 snap-x snap-mandatory scroll-px-[25%] overflow-x-auto pb-2">
                     {related.map((guide) => (
                       <li key={guide.slug} className="snap-start shrink-0 grow basis-4/5 sm:basis-0">
                         <Link
